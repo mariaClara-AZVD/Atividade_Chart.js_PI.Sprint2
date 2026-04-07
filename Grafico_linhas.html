@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico de Linhas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <div>
+     <h1>Temperatura e Humidade</h1>
+     <canvas id="myChart"></canvas>
+    </div>
+
+</body>
+</html>
+<script>
+    const labels = ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00']
+
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Temperatura (Celcius)',
+                data: [30, 29, 28, 25, 22, 23],
+                borderColor: 'red',
+                yAxisID: 'y',
+            },
+            {
+                label: 'Umidade (%)',
+                data: [80, 82, 80, 85, 80, 83],
+                borderColor: 'blue',
+                yAxisID: 'y1',
+            }
+        ]
+    }
+
+    const config = {
+        type: 'line',
+        data: data,
+        options:{
+            responsive: true,
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { display: true, text: 'Graus Celsius' }
+                },
+
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { display: true, text: 'Umidade (%)' }
+                }
+            }
+        }
+    }
+
+    window.onload = function() {
+            const ctx = document.getElementById('myChart').getContext('2d');
+            new Chart(ctx, config);
+    }
+
+</script>

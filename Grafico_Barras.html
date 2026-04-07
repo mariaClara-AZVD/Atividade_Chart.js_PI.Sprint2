@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico de Barras:</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div>
+     <h1>Temperatura e Humidade</h1>
+     <canvas id="myChart"></canvas>
+    </div>
+</body>
+</html>
+<script>
+ const labels = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho']
+
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Temperatura (Celcius)',
+                data: [22, 24, 27, 23, 20, 18],
+                color: 'red',
+                yAxisID: 'y',
+            },
+            {
+                label: 'Umidade (%)',
+                data: [90, 89, 93, 87, 88, 82],
+                color: 'blue',
+                yAxisID: 'y1',
+            }
+        ]
+    }
+
+    const config = {
+        type: 'bar',
+        data: data,
+        options:{
+            responsive: true,
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { display: true, text: 'Graus Celsius' }
+                },
+
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { display: true, text: 'Umidade (%)' }
+                }
+            }
+        }
+    }
+
+    window.onload = function() {
+            const ctx = document.getElementById('myChart').getContext('2d');
+            new Chart(ctx, config);
+    }
+
+</script>
